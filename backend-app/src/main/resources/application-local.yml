@@ -1,0 +1,20 @@
+spring:
+  graphql:
+    schema:
+      introspection:
+        enabled: true
+
+backend:
+  security:
+    require-mtls-for-internal: true
+    allow-mtls-header-emulation: true
+  kafka:
+    consumer:
+      max-retries: 1
+      dlq-enabled: true
+  budget:
+    redis-timeout-ms: 200
+    org-hard-limit: 100
+    global-hard-limit: 1000
+  graphql:
+    require-persisted-queries: false

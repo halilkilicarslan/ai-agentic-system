@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "build_id": 1770630185760,
+  "generated_at": "2026-02-09T09:43:05.760Z",
+  "queries": [
+    {
+      "name": "AGENTS_QUERY",
+      "hash": "61c2b5bb1d81a3295652cd20e2a00707ed1aea4c86175d02d09b753ed96ac114",
+      "operationType": "query"
+    },
+    {
+      "name": "APPLY_LEGAL_HOLD",
+      "hash": "f844a6993751049a7e633fabc218f09f2898598546e629032fb048f1187e8ad8",
+      "operationType": "mutation"
+    },
+    {
+      "name": "APPROVE_TASK",
+      "hash": "a71248429d2afce21fc6e403f57729cb91b1e8b68696dc48359ff6b71f3d34dc",
+      "operationType": "mutation"
+    },
+    {
+      "name": "ASSIGN_TASK",
+      "hash": "d0954bbd9efe7d9929b8b4ab66467312ec1bdd08a4f596692fff164a726a3715",
+      "operationType": "mutation"
+    },
+    {
+      "name": "ATTEMPTS_QUERY",
+      "hash": "ffcb9e27eb3743847b9ecf4b3bcb1b7a7f6b6e9228fa534eca4810699557996e",
+      "operationType": "query"
+    },
+    {
+      "name": "BUDGET_QUERY",
+      "hash": "2ad2c0b3f766c3e4e1214a1a1e04141e57aa7eb78049ca850fbfeffa3cbdc673",
+      "operationType": "query"
+    },
+    {
+      "name": "CANCEL_EXECUTION",
+      "hash": "c36958c77ad931ae28dad0bd6db5d436d1d532c96c725991322300035056f815",
+      "operationType": "mutation"
+    },
+    {
+      "name": "CREATE_AGENT",
+      "hash": "05e8b5b9bd74404d834e819a848c39ff31d4040edb2f7b01e2593005147865d0",
+      "operationType": "mutation"
+    },
+    {
+      "name": "CREATE_TASK",
+      "hash": "6b7c06dd05525b010f1c39cda2f1b972ed04e9280e04c79d0bc634a699b03936",
+      "operationType": "mutation"
+    },
+    {
+      "name": "CREATE_TEAM",
+      "hash": "a17fe3ec817d1bb0db03c902a8f36a2959e6fa4a1bbbb0f5f5db5e2557341039",
+      "operationType": "mutation"
+    },
+    {
+      "name": "DASHBOARD_QUERY",
+      "hash": "fa59ef7e0ab8747d729a1d9cfa7b99538934193338e3ca1bf7e7e4fe89276a4d",
+      "operationType": "query"
+    },
+    {
+      "name": "EXECUTION_EVENTS_SUBSCRIPTION",
+      "hash": "a865edd555112939872a275a97e49eafeb7510d71dca492bbd3e731a0e452ad8",
+      "operationType": "query"
+    },
+    {
+      "name": "EXECUTION_PLAN_QUERY",
+      "hash": "a4f7367240bc1e179fa154ecf4ba26a7ecd5ff589325a44b4b713cc3f4cfaee9",
+      "operationType": "query"
+    },
+    {
+      "name": "EXECUTION_QUERY",
+      "hash": "ab004b5fe7136f4774517f7d08c006e4f404fbcc84593b6d3f931897f272d3cb",
+      "operationType": "query"
+    },
+    {
+      "name": "EXECUTIONS_QUERY",
+      "hash": "bfb24763d4cae2f71b907107b055ef87768db01e3352b130928ce1ac65fcc1c1",
+      "operationType": "query"
+    },
+    {
+      "name": "PQ_STATUS_QUERY",
+      "hash": "66f1b41c3738d00f55bf606b70ed7bf4a7e1a8af38440b163429e4741d04b734",
+      "operationType": "query"
+    },
+    {
+      "name": "PROVIDER_POLICIES_QUERY",
+      "hash": "26ed1069292ad5ba9019b71c8125e9042867cfb1b70b1f39f27ae1963f79eea6",
+      "operationType": "query"
+    },
+    {
+      "name": "PUBLISH_PQ_MANIFEST",
+      "hash": "4ec0513f2ec564080223f4fb6987555b35713e3c941c67b660a04a8d0c8ae136",
+      "operationType": "mutation"
+    },
+    {
+      "name": "RELEASE_LEGAL_HOLD",
+      "hash": "0af3389223f981fc84916ee026040ce2a2b0fbb016d2ee8f6bd45937dafe0378",
+      "operationType": "mutation"
+    },
+    {
+      "name": "RUN_TASK",
+      "hash": "d0eb10b29958dab33dfe6d1e26d9760ded5bb90a9955473857d07ccccc5d8d99",
+      "operationType": "mutation"
+    },
+    {
+      "name": "SET_PROVIDER_POLICY",
+      "hash": "edfd3af11f0aa038f9f0cbb3b4b20e9f352a1936b334cd17dd0cdfdabb91c6ec",
+      "operationType": "mutation"
+    },
+    {
+      "name": "SUBMIT_EXECUTION",
+      "hash": "59fb2051ea842590de690c4a3af25285dd2fa08de9d348997447a44a1801a6ab",
+      "operationType": "mutation"
+    },
+    {
+      "name": "SWITCH_PQ_ACTIVE_SET",
+      "hash": "04bda4c01ec1ac3a2759f6d56a1d06c2d7f41d03171ebff90a8139f839b28f59",
+      "operationType": "mutation"
+    },
+    {
+      "name": "TASK_EVENTS_SUBSCRIPTION",
+      "hash": "62d81989e1cdb75e37471281c7961f0d66eaace72cadff4de631874cfd9ff6e4",
+      "operationType": "query"
+    },
+    {
+      "name": "TASK_QUERY",
+      "hash": "2680a301f25b3ab24b77cad1e5dd67253db25ac19fea09857f0deb60de4c7404",
+      "operationType": "query"
+    },
+    {
+      "name": "TASKS_QUERY",
+      "hash": "564684843393377f8cb9b6fccaac32758bdb3c06406f369557532709b662f447",
+      "operationType": "query"
+    },
+    {
+      "name": "TEAMS_QUERY",
+      "hash": "bb1438e8d243a6c3d97bc9a252f5aa92dc655ef61ff5b5b9800b339beef625ae",
+      "operationType": "query"
+    },
+    {
+      "name": "UPDATE_AGENT",
+      "hash": "48e851e694f3eb431eb832c483ab38036f55750fec6c26169fc113c84167881b",
+      "operationType": "mutation"
+    },
+    {
+      "name": "UPDATE_TEAM",
+      "hash": "72ef29ba60f6020216e2f7c19669b3ad5410b55a87013459dda9d8f8fd643740",
+      "operationType": "mutation"
+    },
+    {
+      "name": "VIEWER_CONTEXT",
+      "hash": "93082386730fd0a096cc8eeb4040e3b108bd92a8b77d5bf940ea1e0040235db0",
+      "operationType": "query"
+    }
+  ],
+  "signature": "unsigned-local",
+  "kid": "dev-kid"
+}

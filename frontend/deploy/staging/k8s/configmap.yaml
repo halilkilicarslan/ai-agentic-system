@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentic-frontend-config
+data:
+  APP_ENV: "staging"
+  REQUIRE_PQ: "true"

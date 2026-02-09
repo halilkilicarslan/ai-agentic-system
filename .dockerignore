@@ -1,0 +1,7 @@
+.git
+.github
+.m2
+**/target
+**/.DS_Store
+**/.idea
+**/.vscode

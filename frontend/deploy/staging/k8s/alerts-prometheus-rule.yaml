@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: agentic-frontend-alerts
+spec:
+  groups:
+    - name: frontend.rules
+      rules:
+        - alert: FrontendHigh5xxRate
+          expr: sum(rate(nginx_ingress_controller_requests{status=~"5..",ingress="agentic-frontend"}[5m])) > 0.1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Frontend is serving elevated 5xx responses

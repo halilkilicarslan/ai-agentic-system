@@ -1,0 +1,20 @@
+.DS_Store
+.idea/
+.vscode/
+
+# Build outputs
+**/target/
+frontend/dist/
+frontend/test-results/
+
+# Node dependencies
+frontend/node_modules/
+
+# Runtime/log artifacts
+*.log
+npm-debug.log*
+yarn-error.log*
+nohup.out
+
+# Local tooling/cache
+.m2/

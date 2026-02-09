@@ -1,0 +1,23 @@
+name: ci-integration
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Migration lint
+        run: bash scripts/backend/migration-lint.sh
+      - name: Testcontainers e2e
+        run: mvn -B -ntp -pl backend-e2e-tests -am test

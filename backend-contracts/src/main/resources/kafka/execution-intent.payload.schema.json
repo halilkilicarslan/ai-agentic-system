@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenticsystem.local/schemas/kafka/execution-intent.payload.schema.json",
+  "title": "ExecutionIntentPayload",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "attempt_no",
+    "attempt_fence",
+    "org_id",
+    "project_id",
+    "task_type"
+  ],
+  "properties": {
+    "execution_id": { "type": "string", "format": "uuid" },
+    "attempt_no": { "type": "integer", "minimum": 1 },
+    "attempt_fence": { "type": "integer", "minimum": 1 },
+    "org_id": { "type": "string", "format": "uuid" },
+    "project_id": { "type": "string", "format": "uuid" },
+    "task_type": { "type": "string", "minLength": 1 },
+    "provider": { "type": "string" },
+    "plugin_policy_hash": { "type": "string" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,23 @@
+name: ci-contracts
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: GraphQL schema gate
+        run: bash scripts/backend/graphql-schema-gate.sh
+      - name: Kafka contract gate
+        run: bash scripts/backend/kafka-schema-compat.sh
+      - name: Contract module tests
+        run: mvn -B -ntp -pl backend-contracts test

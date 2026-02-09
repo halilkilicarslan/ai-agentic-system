@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: agentic-backend-alerts
+  namespace: agentic-staging
+spec:
+  groups:
+    - name: agentic-backend-slo
+      rules:
+        - alert: AgenticBackendUnknownPQHashRateHigh
+          expr: sum(rate(pq_unknown_hash_count[5m])) > 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Persisted query unknown hash events detected"
+        - alert: AgenticBackendDLQRateHigh
+          expr: sum(rate(execution_dlq_rate[5m])) > 0.01
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Execution DLQ rate above threshold"
+        - alert: AgenticBackendBudgetReconcileFailures
+          expr: increase(budget_reconcile_failures_total[30m]) > 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Budget reconcile failures detected"

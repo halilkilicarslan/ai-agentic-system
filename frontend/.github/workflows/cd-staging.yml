@@ -1,0 +1,46 @@
+name: cd-staging
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push image
+        run: |
+          IMAGE=ghcr.io/${{ github.repository_owner }}/agentic-system-frontend:${{ github.sha }}
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+      - uses: azure/setup-kubectl@v4
+      - name: Configure kube context
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBE_CONFIG_STAGING }}" > ~/.kube/config
+      - name: Deploy
+        run: |
+          kubectl apply -k deploy/staging/k8s
+          kubectl set image deployment/agentic-frontend web="$IMAGE"
+          kubectl rollout status deployment/agentic-frontend --timeout=180s
+      - name: Smoke
+        run: curl -fsS https://controlplane-staging.agentic.local/
+      - name: Rollback on failure
+        if: failure()
+        run: kubectl rollout undo deployment/agentic-frontend

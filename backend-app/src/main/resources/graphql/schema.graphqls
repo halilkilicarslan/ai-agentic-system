@@ -1,0 +1,376 @@
+scalar DateTime
+scalar Long
+scalar JSON
+
+enum ExecutionState {
+  CREATED
+  QUEUED
+  STARTING
+  RUNNING
+  COMMITTING
+  COMPLETED
+  FAILED
+  FAILED_PROVIDER
+  CANCELED
+  STALE
+  QUARANTINED
+  HOLD_PENDING
+  PRESERVED
+  CLEANED
+}
+
+enum ProviderStatus {
+  HEALTHY
+  DEGRADED
+  UNAVAILABLE
+}
+
+enum AgentType {
+  TEAM_LEAD
+  BACKEND_DEV
+  FRONTEND_DEV
+  QA
+  SECURITY
+  RELEASE_MANAGER
+  DOCS
+}
+
+enum Role {
+  TEAM_LEAD
+  BACKEND_DEV
+  FRONTEND_DEV
+  QA
+  SECURITY
+  RELEASE_MANAGER
+}
+
+enum TaskMode {
+  STATIC
+  DELEGATED
+  AUTO
+}
+
+enum TaskStatus {
+  NEW
+  PLANNING
+  IN_PROGRESS
+  QA_SECURITY
+  WAITING_APPROVAL
+  DONE
+  FAILED
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+type Execution {
+  id: ID!
+  orgId: ID!
+  projectId: ID!
+  state: ExecutionState!
+  attemptFence: Long!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ExecutionAttempt {
+  id: ID!
+  executionId: ID!
+  attemptNo: Int!
+  attemptFence: Long!
+  state: ExecutionState!
+  createdAt: DateTime!
+}
+
+type BudgetStatus {
+  orgId: ID!
+  mode: String!
+  maxConcurrentExecutions: Int!
+  maxReservationRps: Int!
+  activeReservations: Int!
+}
+
+type PqRegistryStatus {
+  activeSetId: ID
+  activeBuildId: Long
+  graceEnabled: Boolean!
+  graceUntil: DateTime
+}
+
+type ProviderHealth {
+  provider: String!
+  status: ProviderStatus!
+  updatedAt: DateTime!
+}
+
+type ProviderPolicy {
+  provider: String!
+  allowed: Boolean!
+  status: ProviderStatus!
+  updatedAt: DateTime!
+}
+
+type ViewerContext {
+  userId: ID!
+  orgId: ID
+  roles: [String!]!
+  locale: String
+}
+
+type PageInfo {
+  page: Int!
+  size: Int!
+  total: Int!
+}
+
+type ExecutionsPage {
+  items: [Execution!]!
+  pageInfo: PageInfo!
+}
+
+type Team {
+  id: ID!
+  orgId: ID!
+  projectId: ID!
+  name: String!
+  defaultMode: TaskMode!
+  riskLevel: RiskLevel!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Agent {
+  id: ID!
+  orgId: ID!
+  teamId: ID!
+  name: String!
+  agentType: AgentType!
+  modelProfile: String!
+  toolAllowlist: [String!]!
+  active: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type TeamRoleBinding {
+  id: ID!
+  teamId: ID!
+  role: Role!
+  primaryAgentId: ID
+  secondaryAgentId: ID
+  updatedAt: DateTime!
+}
+
+type Task {
+  id: ID!
+  orgId: ID!
+  projectId: ID!
+  teamId: ID!
+  title: String!
+  description: String
+  mode: TaskMode!
+  status: TaskStatus!
+  riskLevel: RiskLevel!
+  requiresApproval: Boolean!
+  assigneeAgentId: ID
+  createdBy: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type PlanStep {
+  id: ID!
+  stepNo: Int!
+  title: String!
+  role: Role!
+  assignedAgentId: ID
+  status: TaskStatus!
+  metadata: JSON
+}
+
+type ExecutionPlan {
+  id: ID!
+  taskId: ID!
+  planVersion: Long!
+  routingMode: TaskMode!
+  createdAt: DateTime!
+  steps: [PlanStep!]!
+}
+
+type TaskEvent {
+  id: ID!
+  taskId: ID!
+  eventType: String!
+  status: TaskStatus
+  payload: JSON
+  createdAt: DateTime!
+}
+
+type ExecutionEvent {
+  id: ID!
+  executionId: ID!
+  eventType: String!
+  payload: JSON
+  createdAt: DateTime!
+}
+
+input SubmitExecutionInput {
+  orgId: ID!
+  projectId: ID!
+  taskType: String!
+  payload: String!
+}
+
+input ExecutionFilter {
+  orgId: ID
+  projectId: ID
+  states: [ExecutionState!]
+}
+
+input PageInput {
+  page: Int!
+  size: Int!
+}
+
+input PublishPqManifestInput {
+  schemaVersion: String!
+  buildId: Long!
+  generatedAt: DateTime!
+  signature: String!
+  kid: String!
+  queries: [PqQueryInput!]!
+}
+
+input PqQueryInput {
+  name: String!
+  hash: String!
+  operationType: String!
+}
+
+input SwitchPqActiveSetInput {
+  activeSetId: ID!
+  candidateBuildId: Long!
+  rollbackAuthorized: Boolean!
+  requestedGraceSeconds: Int
+}
+
+input SetProviderPolicyInput {
+  provider: String!
+  allowed: Boolean!
+  status: ProviderStatus!
+}
+
+input CreateTeamInput {
+  orgId: ID!
+  projectId: ID!
+  name: String!
+  defaultMode: TaskMode!
+  riskLevel: RiskLevel!
+}
+
+input UpdateTeamInput {
+  teamId: ID!
+  name: String
+  defaultMode: TaskMode
+  riskLevel: RiskLevel
+}
+
+input SetTeamRoleBindingInput {
+  teamId: ID!
+  role: Role!
+  primaryAgentId: ID
+  secondaryAgentId: ID
+}
+
+input CreateAgentInput {
+  orgId: ID!
+  teamId: ID!
+  name: String!
+  agentType: AgentType!
+  modelProfile: String!
+  toolAllowlist: [String!]!
+  active: Boolean!
+}
+
+input UpdateAgentInput {
+  agentId: ID!
+  name: String
+  modelProfile: String
+  toolAllowlist: [String!]
+  active: Boolean
+}
+
+input CreateTaskInput {
+  orgId: ID!
+  projectId: ID!
+  teamId: ID!
+  title: String!
+  description: String
+  mode: TaskMode!
+  riskLevel: RiskLevel!
+  requiresApproval: Boolean!
+}
+
+input AssignTaskInput {
+  taskId: ID!
+  agentId: ID!
+}
+
+input RunTaskInput {
+  taskId: ID!
+}
+
+input ApproveTaskInput {
+  taskId: ID!
+  approved: Boolean!
+  reason: String
+}
+
+input TaskFilter {
+  orgId: ID
+  teamId: ID
+  statuses: [TaskStatus!]
+}
+
+type Mutation {
+  submitExecution(input: SubmitExecutionInput!): Execution!
+  cancelExecution(executionId: ID!): Execution!
+  applyLegalHold(executionId: ID!, reason: String!): Execution!
+  releaseLegalHold(executionId: ID!): Execution!
+  publishPqManifest(input: PublishPqManifestInput!): PqRegistryStatus!
+  switchPqActiveSet(input: SwitchPqActiveSetInput!): PqRegistryStatus!
+  setProviderPolicy(input: SetProviderPolicyInput!): ProviderHealth!
+  createTeam(input: CreateTeamInput!): Team!
+  updateTeam(input: UpdateTeamInput!): Team!
+  setTeamRoleBinding(input: SetTeamRoleBindingInput!): TeamRoleBinding!
+  createAgent(input: CreateAgentInput!): Agent!
+  updateAgent(input: UpdateAgentInput!): Agent!
+  createTask(input: CreateTaskInput!): Task!
+  assignTask(input: AssignTaskInput!): Task!
+  runTask(input: RunTaskInput!): Task!
+  approveTask(input: ApproveTaskInput!): Task!
+}
+
+type Query {
+  viewerContext: ViewerContext!
+  execution(id: ID!): Execution
+  executions(filter: ExecutionFilter, page: PageInput!): ExecutionsPage!
+  attempts(executionId: ID!): [ExecutionAttempt!]!
+  pqRegistryStatus: PqRegistryStatus!
+  budgetStatus(orgId: ID!): BudgetStatus!
+  providerHealth: [ProviderHealth!]!
+  providerPolicies: [ProviderPolicy!]!
+  teams(orgId: ID!, projectId: ID): [Team!]!
+  agents(orgId: ID!, teamId: ID): [Agent!]!
+  tasks(filter: TaskFilter, page: PageInput): [Task!]!
+  task(id: ID!): Task
+  executionPlan(taskId: ID!): ExecutionPlan
+}
+
+type Subscription {
+  taskEvents(taskId: ID!): TaskEvent!
+  executionEvents(executionId: ID!): ExecutionEvent!
+}

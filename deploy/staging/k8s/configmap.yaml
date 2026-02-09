@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: agentic-staging
+data:
+  SPRING_PROFILES_ACTIVE: staging
+  DB_URL: jdbc:postgresql://postgresql.staging.svc.cluster.local:5432/agentic
+  DB_USERNAME: agentic
+  KAFKA_BOOTSTRAP_SERVERS: kafka.staging.svc.cluster.local:9092
+  REDIS_HOST: redis.staging.svc.cluster.local
+  REDIS_PORT: "6379"
+  BACKEND_KAFKA_SIGNING_KID: staging-kid
+  BACKEND_KAFKA_CONSUMER_MAX_RETRIES: "3"
+  BACKEND_KAFKA_CONSUMER_DLQ_ENABLED: "true"
+  BACKEND_BUDGET_ORG_HARD_LIMIT: "50"
+  BACKEND_BUDGET_GLOBAL_HARD_LIMIT: "500"
+  BACKEND_RECONCILE_CRON: "0 5 * * * *"
+  BACKEND_OUTBOX_POLL_INTERVAL_MS: "2000"
+  BACKEND_OUTBOX_BATCH_SIZE: "100"
